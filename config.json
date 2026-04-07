@@ -1,0 +1,40 @@
+{
+  "prefix": "!",
+  "serverName": "AGL Arg Gaming League",
+  "respuestas": {
+    "registro": "Para registrarte es simple: visita nuestro instagram @AGLeague, llena el formulario de la bio y listo, ya estás participando.",
+    "horarios": "Los Horarios de los torneos se publican en nuestro Discord e Instagram, asegúrate de seguirnos para no perderte ningún detalle.",
+    "premios": " 🥇 1° Puesto $200.000 PESOS AR. Inscripción gratuita al próximo torneo 🥈 2° Puesto $100.000 PESOS AR. Inscripción gratuita al próximo torneo 🥉 3° Puesto $50.000 PESOS AR.",
+    "ayuda": "Escribe !help para ver todos los comandos.",
+    "reglas_discord": "1. Respeto a todos los miembros\n2. No spam\n3. No lenguaje inapropiado",
+    "reglas_torneo": "Arg Gaming League\n\nReglamento Oficial del Torneo\n\n\nOrganizado por AGL\nPlataforma oficial: FACEIT\nModalidad: Online\nFormato: Eliminación directa (Single Elimination)\n\n1. FORMATO DEL TORNEO\n16 equipos.\nEliminación directa.\nPartido por 3° puesto\nTodo el torneo se juega el mismo día\nFormato por ronda:\n🟢 Ronda 1: BO1\n🟢 Cuartos de Final: BO1\n🟢 Semifinales: BO3\n🟢 3° Puesto: BO3\n🟢 Gran Final: BO3\n\n2. COMPOSICIÓN DE EQUIPOS\n5 jugadores titulares obligatorios.\nSe permite 1 jugador suplente\nCada jugador solo puede participar en un equipo.\nTodos los jugadores deben tener cuenta activa en FACEIT.\n\n3. INSCRIPCIÓN Y CHECK-IN\nRegistro exclusivo vía FACEIT.\nLos equipos deberán estar completos antes del cierre de inscripciones.\nEl día del torneo, todos los equipos deberán estar listos al menos 15 minutos antes del inicio oficial\n\n4. PROCEDIMIENTO DE PARTIDO (FACEIT)\nEl capitán debe aceptar el match inmediatamente cuando FACEIT lo genere.\nEl veto de mapas se realizará mediante el sistema automático de FACEIT.\nLos jugadores deberán ingresar al servidor apenas se genere.\n⏳ Tiempo máximo de espera\nEl tiempo máximo de espera es de 5 minutos.\nEse tiempo es exclusivamente para conectarse al servidor.\nSi un equipo no presenta los 5 jugadores conectados dentro de ese plazo, comienzan los 5 minutos por dificultades técnicas y si no se conecta el equipo completo finalizados esos 10 minutos recibirá derrota automática (FF).\nLa administración se reserva el derecho de evaluar situaciones excepcionales.\n\n5. CONFIGURACIÓN DEL SERVIDOR\nModo competitivo 5v5.\nMR12 (24 rondas).\nOvertime habilitado.\nKnife round habilitado.\nFriendly Fire activado.\nWarmup: 5 minutos.\nTimeouts tácticos habilitados.\nFACEIT Anti-Cheat obligatorio.\nDelay competitivo habilitado para transmisión.\n\n\n6. HORARIOS\nSe comunicará el horario de cada torneo por Discord e Instagram (Habrán recordatorios)\nLos equipos deben contar con disponibilidad total durante la jornada, ya que el avance de rondas dependerá de la duración de los partidos anteriores.\nNo se reprogramarán partidos.\n\n7. DESCONEXIONES Y PROBLEMAS TÉCNICOS\nLas pausas tácticas deberán utilizarse dentro de los límites permitidos.\nProblemas individuales de conexión no serán motivo de reprogramación.\nEn caso de fallo del servidor, la administración determinará la resolución correspondiente.\nEl uso indebido de pausas podrá ser sancionado.\n\n8. CONDUCTA Y FAIR PLAY\nEstá prohibido:\nUso de cheats o software externo.\nGhosting.\nSuplantación de identidad.\nConducta antideportiva grave.\nSanciones posibles:\nAdvertencia.\nPérdida de mapa.\nDescalificación.\nProhibición de futuros torneos.\n\n9. STREAMING Y ESPECTADORES\nLos partidos podrán ser transmitidos oficialmente por AGLeague\nSe aplicará delay competitivo para evitar ventajas externas.\nLos jugadores tienen permitido transmitir sus partidas en canales personales, siempre y cuando apliquen un delay mínimo de 180 segundos (3 minutos) para evitar el ghosting.\n\n10. PREMIOS\n🥇 1° Puesto\n$200.000 PESOS AR.\nInscripción gratuita al próximo torneo\n🥈 2° Puesto\n$100.000 PESOS AR.\nInscripción gratuita al próximo torneo\n🥉 3° Puesto\n$50.000 PESOS AR.\n\nLos premios económicos serán abonados vía transferencia bancaria en un plazo de 2 días hábiles tras finalizar el torneo.\n\n\n11. DECISIONES ADMINISTRATIVAS\nLa organización tiene la última palabra ante cualquier situación no contemplada en este reglamento.\nTodas las decisiones administrativas serán finales e inapelables.\nLa inscripción al torneo implica la aceptación total de este reglamento."  
+  },
+  "insultos": [
+    "idiota",
+    "tonto",
+    "hdp",
+    "estúpido",
+    "imbécil",
+    "boludo",
+    "pelotudo",
+    "gil",
+    "forro",
+    "tarado",
+    "pendejo",
+    "cabrón",
+    "zorra",
+    "puta",
+    "puto",
+    "maricón"
+  ],
+  "moderacion": {
+    "muteTimeMs": 60000,
+    "spamLimit": 5,
+    "spamWindow": 5000
+  },
+  "roles": {
+    "staff": "ID_DEL_ROLE_STAFF",
+    "moderador": "ID_DEL_ROLE_MOD",
+    "miembro": "ID_DEL_ROLE_MEMBER"
+  }
+}
