@@ -33,8 +33,11 @@
     "spamWindow": 5000
   },
   "roles": {
-    "staff": "ID_DEL_ROLE_STAFF",
-    "moderador": "ID_DEL_ROLE_MOD",
-    "miembro": "ID_DEL_ROLE_MEMBER"
+    "staff": "1491183296435064922",
+    "miembro": "1491199698080366732"
+  },
+  "canalesEspeciales": {
+    "bienvenida": "1487649066077786243",
+    "consultas": "1487649066077786248"
   }
 }

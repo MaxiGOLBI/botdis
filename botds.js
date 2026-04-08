@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { Client, GatewayIntentBits, PermissionsBitField, Collection } = require('discord.js');
+const { Client, GatewayIntentBits, PermissionsBitField, Collection, Partials } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -11,8 +11,10 @@ const client = new Client({
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildMembers
-  ]
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildMessageReactions
+  ],
+  partials: [Partials.Message, Partials.Channel, Partials.Reaction]
 });
 
 // Pasar config al cliente para acceso global
@@ -36,11 +38,63 @@ const insultos = config.insultos;
 // 📊 Control de spam
 const usuariosSpam = new Map();
 
+// 🎉 Bienvenida a nuevos miembros
+client.on('guildMemberAdd', async member => {
+  try {
+    const channel = member.guild.channels.cache.get(config.canalesEspeciales.bienvenida);
+    
+    if (!channel) {
+      console.log(`⚠️ Canal de bienvenida no encontrado. Busca el ID y agrégalo a config.json`);
+      return;
+    }
+
+    const welcomeMessage = await channel.send(
+      `🎉 Bienvenido/a ${member} a la comunidad de AGL!\nLee las reglas en #reglas y cuando hayas terminado, reacciona a este mensaje ✅ para disfrutar del servidor.`
+    );
+
+    // Añadimos la reacción automáticamente para que el usuario la vea
+    await welcomeMessage.react('✅');
+    console.log(`✅ Mensaje de bienvenida enviado a ${member.user.tag}`);
+  } catch (error) {
+    console.error(`❌ Error en el mensaje de bienvenida:`, error.message);
+  }
+});
+
+// 📝 Listener para cuando alguien reacciona
+client.on('messageReactionAdd', async (reaction, user) => {
+  try {
+    if (reaction.partial) await reaction.fetch();
+    if (user.bot) return;
+
+    if (reaction.emoji.name === '✅') {
+      const guild = reaction.message.guild;
+      let member = guild.members.cache.get(user.id);
+      
+      // Si no está en caché, hacer fetch
+      if (!member) {
+        member = await guild.members.fetch(user.id);
+      }
+
+      const role = guild.roles.cache.find(r => r.name === 'Miembro');
+      if (!role) {
+        console.error(`❌ Rol "Miembro" no encontrado en el servidor`);
+        return;
+      }
+
+      await member.roles.add(role);
+      console.log(`✅ Rol "Miembro" asignado a ${user.tag}`);
+    }
+  } catch (error) {
+    console.error(`❌ Error al asignar rol:`, error);
+  }
+});
+
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
   
   // 🔒 Solo responder en el canal #consultas
-  if (message.channel.name !== 'consultas') return;
+  const canalConsultas = message.guild?.channels.cache.get(config.canalesEspeciales.consultas);
+  if (!canalConsultas || message.channelId !== canalConsultas.id) return;
   
   const contenido = message.content.toLowerCase();
 
